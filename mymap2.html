@@ -1,0 +1,5205 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_6f418b1d9ff49318e997d54564b2617b {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_6f418b1d9ff49318e997d54564b2617b" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_6f418b1d9ff49318e997d54564b2617b = L.map(
+                "map_6f418b1d9ff49318e997d54564b2617b",
+                {
+                    center: [25.03949721583935, 121.55957402734612],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 15,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_0c91767e4e9583a083976dcdb0a553d1 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\u0027https://www.openstreetmap.org/copyright\u0027\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_0c91767e4e9583a083976dcdb0a553d1.addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var marker_3fbb1076f9ee8747e46ad46d3df1b5a6 = L.marker(
+                [25.04085789, 121.5679044],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_31662b38735991cf251daf71b7d05957 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_38f88bc9a976919520dd8b97d7f4a7d9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5c1a0f0a55886f9cebe63cfec292a49c = $(`<div id="html_5c1a0f0a55886f9cebe63cfec292a49c" style="width: 100.0%; height: 100.0%;">Xinyi Dist.</div>`)[0];
+                popup_38f88bc9a976919520dd8b97d7f4a7d9.setContent(html_5c1a0f0a55886f9cebe63cfec292a49c);
+            
+        
+
+        marker_3fbb1076f9ee8747e46ad46d3df1b5a6.bindPopup(popup_38f88bc9a976919520dd8b97d7f4a7d9)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_3fbb1076f9ee8747e46ad46d3df1b5a6.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_3fbb1076f9ee8747e46ad46d3df1b5a6.setIcon(icon_31662b38735991cf251daf71b7d05957);
+            
+    
+            var marker_b4a9828ca3aa5dc18e45ad296f7b5dcf = L.marker(
+                [25.041254, 121.55742],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_7d22942d15472e49651c713ec2497a67 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_abdc3d5e0a56796acd083e3090688446 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_85962a1d6b44421f1ff666915f8444cb = $(`<div id="html_85962a1d6b44421f1ff666915f8444cb" style="width: 100.0%; height: 100.0%;">Daan Dist.</div>`)[0];
+                popup_abdc3d5e0a56796acd083e3090688446.setContent(html_85962a1d6b44421f1ff666915f8444cb);
+            
+        
+
+        marker_b4a9828ca3aa5dc18e45ad296f7b5dcf.bindPopup(popup_abdc3d5e0a56796acd083e3090688446)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_b4a9828ca3aa5dc18e45ad296f7b5dcf.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_b4a9828ca3aa5dc18e45ad296f7b5dcf.setIcon(icon_7d22942d15472e49651c713ec2497a67);
+            
+    
+            var marker_0ad294506da7bae16f337dabf7146a5e = L.marker(
+                [25.041254, 121.5651694],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_a2716c32475bc22cad91c5a5ea5810f0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3e23edcb297d1ab0dab29e5215c58975 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7ac093d9fee87d27f78f564be69aa61c = $(`<div id="html_7ac093d9fee87d27f78f564be69aa61c" style="width: 100.0%; height: 100.0%;">Taipei City Hall</div>`)[0];
+                popup_3e23edcb297d1ab0dab29e5215c58975.setContent(html_7ac093d9fee87d27f78f564be69aa61c);
+            
+        
+
+        marker_0ad294506da7bae16f337dabf7146a5e.bindPopup(popup_3e23edcb297d1ab0dab29e5215c58975)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_0ad294506da7bae16f337dabf7146a5e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0ad294506da7bae16f337dabf7146a5e.setIcon(icon_a2716c32475bc22cad91c5a5ea5810f0);
+            
+    
+            var marker_c2e610aa0da546398873f49bd94f1740 = L.marker(
+                [25.03603611, 121.562325],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_1f725ddd74546cfb4d480ca8995449f7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7c6b798cc6271697d61c24191dbefef6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f0ff8b9e490b88c6523644b36a7ba462 = $(`<div id="html_f0ff8b9e490b88c6523644b36a7ba462" style="width: 100.0%; height: 100.0%;">Xinyi Dist.</div>`)[0];
+                popup_7c6b798cc6271697d61c24191dbefef6.setContent(html_f0ff8b9e490b88c6523644b36a7ba462);
+            
+        
+
+        marker_c2e610aa0da546398873f49bd94f1740.bindPopup(popup_7c6b798cc6271697d61c24191dbefef6)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_c2e610aa0da546398873f49bd94f1740.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c2e610aa0da546398873f49bd94f1740.setIcon(icon_1f725ddd74546cfb4d480ca8995449f7);
+            
+    
+            var marker_4cbbc9fd32a56416e7955b8f46dddeac = L.marker(
+                [25.03656389, 121.5686639],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_9acbe30be339e63b63d04eab5077f0e5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_447c311d334fa0db277dd3df26ffd50a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b0fbd9784a848b993f34a4a270db82e1 = $(`<div id="html_b0fbd9784a848b993f34a4a270db82e1" style="width: 100.0%; height: 100.0%;">Xinyi Dist.</div>`)[0];
+                popup_447c311d334fa0db277dd3df26ffd50a.setContent(html_b0fbd9784a848b993f34a4a270db82e1);
+            
+        
+
+        marker_4cbbc9fd32a56416e7955b8f46dddeac.bindPopup(popup_447c311d334fa0db277dd3df26ffd50a)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_4cbbc9fd32a56416e7955b8f46dddeac.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4cbbc9fd32a56416e7955b8f46dddeac.setIcon(icon_9acbe30be339e63b63d04eab5077f0e5);
+            
+    
+            var marker_25541572fa6e0e3c7cc0768bcaf081d6 = L.marker(
+                [25.034047, 121.565973],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_6f5315c608d8959e6360f945764230c2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b05203eda3c7d7012d179b26b0d59f20 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8ab05b5fee5334ab5ab740c1dcdf5df7 = $(`<div id="html_8ab05b5fee5334ab5ab740c1dcdf5df7" style="width: 100.0%; height: 100.0%;">Xinyi Dist.</div>`)[0];
+                popup_b05203eda3c7d7012d179b26b0d59f20.setContent(html_8ab05b5fee5334ab5ab740c1dcdf5df7);
+            
+        
+
+        marker_25541572fa6e0e3c7cc0768bcaf081d6.bindPopup(popup_b05203eda3c7d7012d179b26b0d59f20)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_25541572fa6e0e3c7cc0768bcaf081d6.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_25541572fa6e0e3c7cc0768bcaf081d6.setIcon(icon_6f5315c608d8959e6360f945764230c2);
+            
+    
+            var marker_5311a1c872d28617b8333d10378ffa95 = L.marker(
+                [25.03303889, 121.5656194],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_23244623c79a619ff03f65b7d063c590 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_31bb85ba6382b80106669ef1b90d17fc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_57fa6e585ff013d66d1e07ed045f515b = $(`<div id="html_57fa6e585ff013d66d1e07ed045f515b" style="width: 100.0%; height: 100.0%;">Xinyi Dist.</div>`)[0];
+                popup_31bb85ba6382b80106669ef1b90d17fc.setContent(html_57fa6e585ff013d66d1e07ed045f515b);
+            
+        
+
+        marker_5311a1c872d28617b8333d10378ffa95.bindPopup(popup_31bb85ba6382b80106669ef1b90d17fc)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_5311a1c872d28617b8333d10378ffa95.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5311a1c872d28617b8333d10378ffa95.setIcon(icon_23244623c79a619ff03f65b7d063c590);
+            
+    
+            var marker_f96d15074eebd79614d9c879da82ded4 = L.marker(
+                [25.03521389, 121.5636889],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_cd99e7ee5325942093cfcc311ac28fdf = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9cf6ee191087b6cc0c6899b1a55b0938 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_50fa54661d0501a499aa804a7d627730 = $(`<div id="html_50fa54661d0501a499aa804a7d627730" style="width: 100.0%; height: 100.0%;">Xinyi Dist.</div>`)[0];
+                popup_9cf6ee191087b6cc0c6899b1a55b0938.setContent(html_50fa54661d0501a499aa804a7d627730);
+            
+        
+
+        marker_f96d15074eebd79614d9c879da82ded4.bindPopup(popup_9cf6ee191087b6cc0c6899b1a55b0938)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_f96d15074eebd79614d9c879da82ded4.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f96d15074eebd79614d9c879da82ded4.setIcon(icon_cd99e7ee5325942093cfcc311ac28fdf);
+            
+    
+            var marker_9c68b6789ace546530413f958f82b570 = L.marker(
+                [25.03521389, 121.57448],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_f3b586bfa658e7621259fde809e95436 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3f5e9553467f7fc78f49ba64e04c8726 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_17ce7ec0f05081c25282c37d39cad48e = $(`<div id="html_17ce7ec0f05081c25282c37d39cad48e" style="width: 100.0%; height: 100.0%;">No.300, Songde Rd.(32)</div>`)[0];
+                popup_3f5e9553467f7fc78f49ba64e04c8726.setContent(html_17ce7ec0f05081c25282c37d39cad48e);
+            
+        
+
+        marker_9c68b6789ace546530413f958f82b570.bindPopup(popup_3f5e9553467f7fc78f49ba64e04c8726)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_9c68b6789ace546530413f958f82b570.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_9c68b6789ace546530413f958f82b570.setIcon(icon_f3b586bfa658e7621259fde809e95436);
+            
+    
+            var marker_988aa3e7503234afc688f44ed735918c = L.marker(
+                [25.03521389, 121.5661167],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_c2ec1dcf02b894bf0417e43b54fffdbb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_babe3c32b4085461d4fafb225f20427b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8c7af9bfb89b546d6912e4107f469950 = $(`<div id="html_8c7af9bfb89b546d6912e4107f469950" style="width: 100.0%; height: 100.0%;">No.2, Aly. 11, Ln. 391, Zhuangjing Rd.</div>`)[0];
+                popup_babe3c32b4085461d4fafb225f20427b.setContent(html_8c7af9bfb89b546d6912e4107f469950);
+            
+        
+
+        marker_988aa3e7503234afc688f44ed735918c.bindPopup(popup_babe3c32b4085461d4fafb225f20427b)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_988aa3e7503234afc688f44ed735918c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_988aa3e7503234afc688f44ed735918c.setIcon(icon_c2ec1dcf02b894bf0417e43b54fffdbb);
+            
+    
+            var marker_d6ff9a2aae035fe4883e14797d4c3261 = L.marker(
+                [25.03521389, 121.55762],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_3d08e820e9ab6542a3a2186cee9224d3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5ff382a374e5b170a22b307575987100 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cc32a35d61f5b354b71001c559facf2c = $(`<div id="html_cc32a35d61f5b354b71001c559facf2c" style="width: 100.0%; height: 100.0%;">Sanchangli</div>`)[0];
+                popup_5ff382a374e5b170a22b307575987100.setContent(html_cc32a35d61f5b354b71001c559facf2c);
+            
+        
+
+        marker_d6ff9a2aae035fe4883e14797d4c3261.bindPopup(popup_5ff382a374e5b170a22b307575987100)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_d6ff9a2aae035fe4883e14797d4c3261.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d6ff9a2aae035fe4883e14797d4c3261.setIcon(icon_3d08e820e9ab6542a3a2186cee9224d3);
+            
+    
+            var marker_87553a4d6aa7efa6f26d544ace0e1002 = L.marker(
+                [25.026679, 121.561747],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_497ca24bf02e4b2949705183480042c1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_eb895f59007a3549b947ba4913560d86 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a7f7d2211db51b3fd7254612d8faf2e7 = $(`<div id="html_a7f7d2211db51b3fd7254612d8faf2e7" style="width: 100.0%; height: 100.0%;">Xinyi Dist.</div>`)[0];
+                popup_eb895f59007a3549b947ba4913560d86.setContent(html_a7f7d2211db51b3fd7254612d8faf2e7);
+            
+        
+
+        marker_87553a4d6aa7efa6f26d544ace0e1002.bindPopup(popup_eb895f59007a3549b947ba4913560d86)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_87553a4d6aa7efa6f26d544ace0e1002.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_87553a4d6aa7efa6f26d544ace0e1002.setIcon(icon_497ca24bf02e4b2949705183480042c1);
+            
+    
+            var marker_80717c314d201d21f8cc72a9a0bca3b3 = L.marker(
+                [25.03809, 121.58367],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_5c9c4475ec0a2ce770ab372dd8fbd17e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ac0f076b359db6a4366ada86f256c4f4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7332b05288e1d706ff46f4816a5cb7d9 = $(`<div id="html_7332b05288e1d706ff46f4816a5cb7d9" style="width: 100.0%; height: 100.0%;">Xinyi Dist.</div>`)[0];
+                popup_ac0f076b359db6a4366ada86f256c4f4.setContent(html_7332b05288e1d706ff46f4816a5cb7d9);
+            
+        
+
+        marker_80717c314d201d21f8cc72a9a0bca3b3.bindPopup(popup_ac0f076b359db6a4366ada86f256c4f4)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_80717c314d201d21f8cc72a9a0bca3b3.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_80717c314d201d21f8cc72a9a0bca3b3.setIcon(icon_5c9c4475ec0a2ce770ab372dd8fbd17e);
+            
+    
+            var marker_9d89dabf760dbbcd7327a01ba5f4cff5 = L.marker(
+                [25.06424, 121.54037],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_41d43cd30e73db3d70c01dcd35cad027 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0a32f20221b96167e1aa233a3527979f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4ec57b68b9163519bc373156cae44fb5 = $(`<div id="html_4ec57b68b9163519bc373156cae44fb5" style="width: 100.0%; height: 100.0%;">Zhongshan Dist.</div>`)[0];
+                popup_0a32f20221b96167e1aa233a3527979f.setContent(html_4ec57b68b9163519bc373156cae44fb5);
+            
+        
+
+        marker_9d89dabf760dbbcd7327a01ba5f4cff5.bindPopup(popup_0a32f20221b96167e1aa233a3527979f)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_9d89dabf760dbbcd7327a01ba5f4cff5.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_9d89dabf760dbbcd7327a01ba5f4cff5.setIcon(icon_41d43cd30e73db3d70c01dcd35cad027);
+            
+    
+            var marker_c124d316280d04a02389c5b702084387 = L.marker(
+                [25.036084, 121.579135],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_37718bfb6b7281e2f591321ae1226012 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c3bc59fd318df3e465237052f65eced2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d9152d9563e5f34178d82b3701e89dda = $(`<div id="html_d9152d9563e5f34178d82b3701e89dda" style="width: 100.0%; height: 100.0%;">Xinyi Dist.</div>`)[0];
+                popup_c3bc59fd318df3e465237052f65eced2.setContent(html_d9152d9563e5f34178d82b3701e89dda);
+            
+        
+
+        marker_c124d316280d04a02389c5b702084387.bindPopup(popup_c3bc59fd318df3e465237052f65eced2)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_c124d316280d04a02389c5b702084387.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c124d316280d04a02389c5b702084387.setIcon(icon_37718bfb6b7281e2f591321ae1226012);
+            
+    
+            var marker_9601c6c21c92d23d5515e774186ae60f = L.marker(
+                [25.05862, 121.55514],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_ccb41856cf5f9ac5210f7e2ad5a933db = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_588622082e3622d54b072c81735eec4b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e450db9b5f4b689e717c4a583aec6f7f = $(`<div id="html_e450db9b5f4b689e717c4a583aec6f7f" style="width: 100.0%; height: 100.0%;">Songshan Dist.</div>`)[0];
+                popup_588622082e3622d54b072c81735eec4b.setContent(html_e450db9b5f4b689e717c4a583aec6f7f);
+            
+        
+
+        marker_9601c6c21c92d23d5515e774186ae60f.bindPopup(popup_588622082e3622d54b072c81735eec4b)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_9601c6c21c92d23d5515e774186ae60f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_9601c6c21c92d23d5515e774186ae60f.setIcon(icon_ccb41856cf5f9ac5210f7e2ad5a933db);
+            
+    
+            var marker_2384d465b739e835693fcb218a7a9de2 = L.marker(
+                [25.049408, 121.55261],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_be459dd4e7d3fe593adc59a371d11269 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fc9c0a21f7f16e037f75871d6a0dda82 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f782c417d216175488a33bf24c6bd5bf = $(`<div id="html_f782c417d216175488a33bf24c6bd5bf" style="width: 100.0%; height: 100.0%;">Songshan Dist.</div>`)[0];
+                popup_fc9c0a21f7f16e037f75871d6a0dda82.setContent(html_f782c417d216175488a33bf24c6bd5bf);
+            
+        
+
+        marker_2384d465b739e835693fcb218a7a9de2.bindPopup(popup_fc9c0a21f7f16e037f75871d6a0dda82)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_2384d465b739e835693fcb218a7a9de2.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2384d465b739e835693fcb218a7a9de2.setIcon(icon_be459dd4e7d3fe593adc59a371d11269);
+            
+    
+            var marker_cb8ee9b12f3961a419016c1d977d0968 = L.marker(
+                [25.02863, 121.56981],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_d99e5fea67e8da065c0a97680b7ac54e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b9b1373907c7809b59f1408722fa5746 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2b2708c7f2a26ab5373c8b9f24de7587 = $(`<div id="html_2b2708c7f2a26ab5373c8b9f24de7587" style="width: 100.0%; height: 100.0%;">Xinyi Dist.</div>`)[0];
+                popup_b9b1373907c7809b59f1408722fa5746.setContent(html_2b2708c7f2a26ab5373c8b9f24de7587);
+            
+        
+
+        marker_cb8ee9b12f3961a419016c1d977d0968.bindPopup(popup_b9b1373907c7809b59f1408722fa5746)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_cb8ee9b12f3961a419016c1d977d0968.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_cb8ee9b12f3961a419016c1d977d0968.setIcon(icon_d99e5fea67e8da065c0a97680b7ac54e);
+            
+    
+            var marker_13541064204d90bbabb3363ef2b56da5 = L.marker(
+                [25.057985, 121.548982],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_39956a04a6f0516081af01637ddb2bc6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_69f2f915ce8aea19e22a2ee6230e6dcb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_909bdd0b6e09653b578c1c7b07557515 = $(`<div id="html_909bdd0b6e09653b578c1c7b07557515" style="width: 100.0%; height: 100.0%;">Songshan Dist.</div>`)[0];
+                popup_69f2f915ce8aea19e22a2ee6230e6dcb.setContent(html_909bdd0b6e09653b578c1c7b07557515);
+            
+        
+
+        marker_13541064204d90bbabb3363ef2b56da5.bindPopup(popup_69f2f915ce8aea19e22a2ee6230e6dcb)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_13541064204d90bbabb3363ef2b56da5.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_13541064204d90bbabb3363ef2b56da5.setIcon(icon_39956a04a6f0516081af01637ddb2bc6);
+            
+    
+            var marker_1b391b7561494e9996035816ba1fe4c6 = L.marker(
+                [25.048824, 121.57845],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_2aab68aced432754ee8625c0967604f5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_00eed2e8f3cae82b2658745dd90f01ed = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6710b3cd5741f0f5c549b815a8597fa5 = $(`<div id="html_6710b3cd5741f0f5c549b815a8597fa5" style="width: 100.0%; height: 100.0%;">Xinyi Dist.</div>`)[0];
+                popup_00eed2e8f3cae82b2658745dd90f01ed.setContent(html_6710b3cd5741f0f5c549b815a8597fa5);
+            
+        
+
+        marker_1b391b7561494e9996035816ba1fe4c6.bindPopup(popup_00eed2e8f3cae82b2658745dd90f01ed)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_1b391b7561494e9996035816ba1fe4c6.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_1b391b7561494e9996035816ba1fe4c6.setIcon(icon_2aab68aced432754ee8625c0967604f5);
+            
+    
+            var marker_d0805f21b4750ac9b9acee0e4b9fbf4a = L.marker(
+                [25.055074, 121.602798],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_6a631d5e99039b6ff005f55669700d87 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3e56604c1623140e51300b375e4fc7f6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_648d7caf0af48f5d679a6945ff6356e5 = $(`<div id="html_648d7caf0af48f5d679a6945ff6356e5" style="width: 100.0%; height: 100.0%;">Nangang Dist.</div>`)[0];
+                popup_3e56604c1623140e51300b375e4fc7f6.setContent(html_648d7caf0af48f5d679a6945ff6356e5);
+            
+        
+
+        marker_d0805f21b4750ac9b9acee0e4b9fbf4a.bindPopup(popup_3e56604c1623140e51300b375e4fc7f6)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_d0805f21b4750ac9b9acee0e4b9fbf4a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d0805f21b4750ac9b9acee0e4b9fbf4a.setIcon(icon_6a631d5e99039b6ff005f55669700d87);
+            
+    
+            var marker_40a94f328b8240097532c9a79ec8f14d = L.marker(
+                [25.03293, 121.53747],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_d3da81c2571be41623e08f9cbfa88e7f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0442ec16590c61e6be4700a45a5dea4e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_459641a5db8857b7146d41c1c52cd5b4 = $(`<div id="html_459641a5db8857b7146d41c1c52cd5b4" style="width: 100.0%; height: 100.0%;">Daan Dist.</div>`)[0];
+                popup_0442ec16590c61e6be4700a45a5dea4e.setContent(html_459641a5db8857b7146d41c1c52cd5b4);
+            
+        
+
+        marker_40a94f328b8240097532c9a79ec8f14d.bindPopup(popup_0442ec16590c61e6be4700a45a5dea4e)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_40a94f328b8240097532c9a79ec8f14d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_40a94f328b8240097532c9a79ec8f14d.setIcon(icon_d3da81c2571be41623e08f9cbfa88e7f);
+            
+    
+            var marker_3fb35969b3cd691eb3aac8dbcaad005f = L.marker(
+                [25.04543, 121.57205],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_ef5421352e8c0e51e5279a386dbb136e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_405fd6d77f83a670aa2554c375bdd401 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1c9713939862293a785a8d814a08b433 = $(`<div id="html_1c9713939862293a785a8d814a08b433" style="width: 100.0%; height: 100.0%;">Yongji & Songxin Intersection</div>`)[0];
+                popup_405fd6d77f83a670aa2554c375bdd401.setContent(html_1c9713939862293a785a8d814a08b433);
+            
+        
+
+        marker_3fb35969b3cd691eb3aac8dbcaad005f.bindPopup(popup_405fd6d77f83a670aa2554c375bdd401)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_3fb35969b3cd691eb3aac8dbcaad005f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_3fb35969b3cd691eb3aac8dbcaad005f.setIcon(icon_ef5421352e8c0e51e5279a386dbb136e);
+            
+    
+            var marker_e1927ed925926319e09ca2d5caa7a951 = L.marker(
+                [25.050142, 121.592375],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_e3bc487b49d16cdc2206a5e68798a0ca = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_811e96b8984061947dc64563ee384b85 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8e655a5488fb724fa9ad84f4f85ec366 = $(`<div id="html_8e655a5488fb724fa9ad84f4f85ec366" style="width: 100.0%; height: 100.0%;">Nangang Dist.</div>`)[0];
+                popup_811e96b8984061947dc64563ee384b85.setContent(html_8e655a5488fb724fa9ad84f4f85ec366);
+            
+        
+
+        marker_e1927ed925926319e09ca2d5caa7a951.bindPopup(popup_811e96b8984061947dc64563ee384b85)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_e1927ed925926319e09ca2d5caa7a951.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e1927ed925926319e09ca2d5caa7a951.setIcon(icon_e3bc487b49d16cdc2206a5e68798a0ca);
+            
+    
+            var marker_f0ff1ee37ee91f682a9ea8984a042704 = L.marker(
+                [25.05469, 121.61669],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_337f592e654e63005c40ef76b5ad3e72 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_92c32ca191c078008a10b7217cfb2421 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ce30f55ad1017128e983b1938d7c616d = $(`<div id="html_ce30f55ad1017128e983b1938d7c616d" style="width: 100.0%; height: 100.0%;">Nangang Dist.</div>`)[0];
+                popup_92c32ca191c078008a10b7217cfb2421.setContent(html_ce30f55ad1017128e983b1938d7c616d);
+            
+        
+
+        marker_f0ff1ee37ee91f682a9ea8984a042704.bindPopup(popup_92c32ca191c078008a10b7217cfb2421)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_f0ff1ee37ee91f682a9ea8984a042704.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f0ff1ee37ee91f682a9ea8984a042704.setIcon(icon_337f592e654e63005c40ef76b5ad3e72);
+            
+    
+            var marker_d5ddfa406cd2a6e033adcba8164e49c4 = L.marker(
+                [25.04814, 121.57467],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_af2a18e74f10beab0161028d9832c424 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6a0049fcfea690fd926400436596bf21 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1e6e32fb1fb332c3b68ace08f45bc44a = $(`<div id="html_1e6e32fb1fb332c3b68ace08f45bc44a" style="width: 100.0%; height: 100.0%;">Xinyi Dist.</div>`)[0];
+                popup_6a0049fcfea690fd926400436596bf21.setContent(html_1e6e32fb1fb332c3b68ace08f45bc44a);
+            
+        
+
+        marker_d5ddfa406cd2a6e033adcba8164e49c4.bindPopup(popup_6a0049fcfea690fd926400436596bf21)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_d5ddfa406cd2a6e033adcba8164e49c4.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d5ddfa406cd2a6e033adcba8164e49c4.setIcon(icon_af2a18e74f10beab0161028d9832c424);
+            
+    
+            var marker_0c80f17460b05959d5b50c3435c9c9fe = L.marker(
+                [25.03164, 121.52655],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_3c9b8908f467bf5636bcfa6f9b01de3f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_df4923023c92f4732c3291b2e61e94df = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_eee33991474c0aa991466fad2498ddd5 = $(`<div id="html_eee33991474c0aa991466fad2498ddd5" style="width: 100.0%; height: 100.0%;">Daan Dist.</div>`)[0];
+                popup_df4923023c92f4732c3291b2e61e94df.setContent(html_eee33991474c0aa991466fad2498ddd5);
+            
+        
+
+        marker_0c80f17460b05959d5b50c3435c9c9fe.bindPopup(popup_df4923023c92f4732c3291b2e61e94df)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_0c80f17460b05959d5b50c3435c9c9fe.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0c80f17460b05959d5b50c3435c9c9fe.setIcon(icon_3c9b8908f467bf5636bcfa6f9b01de3f);
+            
+    
+            var marker_92835cfe8866ddde460cbbf49300c1f6 = L.marker(
+                [25.017054, 121.544352],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_54c4608bbd7399456536ceca0d680561 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_252bbdc01c15c676bf565f61a66b814a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a9413324fff4004459f28f0bda9462e8 = $(`<div id="html_a9413324fff4004459f28f0bda9462e8" style="width: 100.0%; height: 100.0%;">Daan Dist.</div>`)[0];
+                popup_252bbdc01c15c676bf565f61a66b814a.setContent(html_a9413324fff4004459f28f0bda9462e8);
+            
+        
+
+        marker_92835cfe8866ddde460cbbf49300c1f6.bindPopup(popup_252bbdc01c15c676bf565f61a66b814a)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_92835cfe8866ddde460cbbf49300c1f6.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_92835cfe8866ddde460cbbf49300c1f6.setIcon(icon_54c4608bbd7399456536ceca0d680561);
+            
+    
+            var marker_436ea6c52ff47fcf69a85f92ad089436 = L.marker(
+                [25.022413, 121.53456],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_f9cf049c2cc93f592da38dcea4dccbee = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_55b607de9c6ab4552a1c9952ce4456c9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3bc37d57a4081cf0f05ecf35b13d4c9a = $(`<div id="html_3bc37d57a4081cf0f05ecf35b13d4c9a" style="width: 100.0%; height: 100.0%;">Daan Dist.</div>`)[0];
+                popup_55b607de9c6ab4552a1c9952ce4456c9.setContent(html_3bc37d57a4081cf0f05ecf35b13d4c9a);
+            
+        
+
+        marker_436ea6c52ff47fcf69a85f92ad089436.bindPopup(popup_55b607de9c6ab4552a1c9952ce4456c9)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_436ea6c52ff47fcf69a85f92ad089436.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_436ea6c52ff47fcf69a85f92ad089436.setIcon(icon_f9cf049c2cc93f592da38dcea4dccbee);
+            
+    
+            var marker_7943e9a5d32e6632637a1cb9ada53a93 = L.marker(
+                [25.023884, 121.553161],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_fc6ea74c58c279db4ae8f6a76e4290c2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ac074b71ce967d67752ed47e194f0975 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d1a93966527dfe8b5344c2f3b284edea = $(`<div id="html_d1a93966527dfe8b5344c2f3b284edea" style="width: 100.0%; height: 100.0%;">Daan Dist.</div>`)[0];
+                popup_ac074b71ce967d67752ed47e194f0975.setContent(html_d1a93966527dfe8b5344c2f3b284edea);
+            
+        
+
+        marker_7943e9a5d32e6632637a1cb9ada53a93.bindPopup(popup_ac074b71ce967d67752ed47e194f0975)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_7943e9a5d32e6632637a1cb9ada53a93.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_7943e9a5d32e6632637a1cb9ada53a93.setIcon(icon_fc6ea74c58c279db4ae8f6a76e4290c2);
+            
+    
+            var marker_5eea0b4f529ef3e6508daebaaeb31b86 = L.marker(
+                [25.04878, 121.56087],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_13e26bf3870f098f50eeb57edea6735a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_59a161af97a499023134e400906fa2f4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_70fe5b188ca5df37401a68d728ac31d1 = $(`<div id="html_70fe5b188ca5df37401a68d728ac31d1" style="width: 100.0%; height: 100.0%;">Songshan Dist.</div>`)[0];
+                popup_59a161af97a499023134e400906fa2f4.setContent(html_70fe5b188ca5df37401a68d728ac31d1);
+            
+        
+
+        marker_5eea0b4f529ef3e6508daebaaeb31b86.bindPopup(popup_59a161af97a499023134e400906fa2f4)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_5eea0b4f529ef3e6508daebaaeb31b86.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5eea0b4f529ef3e6508daebaaeb31b86.setIcon(icon_13e26bf3870f098f50eeb57edea6735a);
+            
+    
+            var marker_8e43e2dd29597b4a18d2f93cb010e0d9 = L.marker(
+                [25.058369, 121.532934],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_745e09bab39685c7975ccb40d091697a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8629e97809bb64fcc5b46dc9a83d5cb7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4a242da6f7b66ddc0aa367105d5b3ee4 = $(`<div id="html_4a242da6f7b66ddc0aa367105d5b3ee4" style="width: 100.0%; height: 100.0%;">Zhongshan Dist.</div>`)[0];
+                popup_8629e97809bb64fcc5b46dc9a83d5cb7.setContent(html_4a242da6f7b66ddc0aa367105d5b3ee4);
+            
+        
+
+        marker_8e43e2dd29597b4a18d2f93cb010e0d9.bindPopup(popup_8629e97809bb64fcc5b46dc9a83d5cb7)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_8e43e2dd29597b4a18d2f93cb010e0d9.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_8e43e2dd29597b4a18d2f93cb010e0d9.setIcon(icon_745e09bab39685c7975ccb40d091697a);
+            
+    
+            var marker_806166fa9e87fa57c76cff16a02f5db5 = L.marker(
+                [25.059978, 121.533302],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_86130618eb6f442c336e7a43e8419102 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f588b1d8abd6b7b5f0e8abf7d4c610cd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1737493e0dc5220b0694ea9223cef27e = $(`<div id="html_1737493e0dc5220b0694ea9223cef27e" style="width: 100.0%; height: 100.0%;">MRT Xingtian Temple Sta. (Exit 3)</div>`)[0];
+                popup_f588b1d8abd6b7b5f0e8abf7d4c610cd.setContent(html_1737493e0dc5220b0694ea9223cef27e);
+            
+        
+
+        marker_806166fa9e87fa57c76cff16a02f5db5.bindPopup(popup_f588b1d8abd6b7b5f0e8abf7d4c610cd)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_806166fa9e87fa57c76cff16a02f5db5.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_806166fa9e87fa57c76cff16a02f5db5.setIcon(icon_86130618eb6f442c336e7a43e8419102);
+            
+    
+            var marker_2f6d4c96aed7d4352745f1702cbc9e92 = L.marker(
+                [25.02101, 121.54153],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_b7c2027ce0a2989efba84c367c7a9475 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_edeb07aa81afeb8e66adff82593dffc5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d3275e01c041b36199b1b5d2fbc95eed = $(`<div id="html_d3275e01c041b36199b1b5d2fbc95eed" style="width: 100.0%; height: 100.0%;">Daan Dist.</div>`)[0];
+                popup_edeb07aa81afeb8e66adff82593dffc5.setContent(html_d3275e01c041b36199b1b5d2fbc95eed);
+            
+        
+
+        marker_2f6d4c96aed7d4352745f1702cbc9e92.bindPopup(popup_edeb07aa81afeb8e66adff82593dffc5)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_2f6d4c96aed7d4352745f1702cbc9e92.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2f6d4c96aed7d4352745f1702cbc9e92.setIcon(icon_b7c2027ce0a2989efba84c367c7a9475);
+            
+    
+            var marker_5486be5b8f9e39a3ef977364f7fd9267 = L.marker(
+                [25.0337, 121.528988],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_eb1b1dc39084cd7119222b6ebfe3e470 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e6b2519a0cb1806ec0de56b01abe7bc5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d8dc71b3e44ef3f33a3291a790d50b19 = $(`<div id="html_d8dc71b3e44ef3f33a3291a790d50b19" style="width: 100.0%; height: 100.0%;">Daan Dist.</div>`)[0];
+                popup_e6b2519a0cb1806ec0de56b01abe7bc5.setContent(html_d8dc71b3e44ef3f33a3291a790d50b19);
+            
+        
+
+        marker_5486be5b8f9e39a3ef977364f7fd9267.bindPopup(popup_e6b2519a0cb1806ec0de56b01abe7bc5)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_5486be5b8f9e39a3ef977364f7fd9267.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5486be5b8f9e39a3ef977364f7fd9267.setIcon(icon_eb1b1dc39084cd7119222b6ebfe3e470);
+            
+    
+            var marker_d2109c8737b2ac672df9f07e09e7a53f = L.marker(
+                [25.026603, 121.52944],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_660d4a1f95b9f047a10f760a6a0e29e3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_24799f41df323c787622c0c0a9069356 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f4d770b577cf0fc710c5bd27a3af7c48 = $(`<div id="html_f4d770b577cf0fc710c5bd27a3af7c48" style="width: 100.0%; height: 100.0%;">Daan Dist.</div>`)[0];
+                popup_24799f41df323c787622c0c0a9069356.setContent(html_f4d770b577cf0fc710c5bd27a3af7c48);
+            
+        
+
+        marker_d2109c8737b2ac672df9f07e09e7a53f.bindPopup(popup_24799f41df323c787622c0c0a9069356)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_d2109c8737b2ac672df9f07e09e7a53f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d2109c8737b2ac672df9f07e09e7a53f.setIcon(icon_660d4a1f95b9f047a10f760a6a0e29e3);
+            
+    
+            var marker_12903eee41d9d214c036e0a0fb14679e = L.marker(
+                [25.058, 121.61422],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_8c128eff155b6b657173dbb73bbc7804 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_be12cd4dedbf989422d62b0dd7984b5c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0f94a01e7ee7c68ae52e6432078811ec = $(`<div id="html_0f94a01e7ee7c68ae52e6432078811ec" style="width: 100.0%; height: 100.0%;">Nangang Dist.</div>`)[0];
+                popup_be12cd4dedbf989422d62b0dd7984b5c.setContent(html_0f94a01e7ee7c68ae52e6432078811ec);
+            
+        
+
+        marker_12903eee41d9d214c036e0a0fb14679e.bindPopup(popup_be12cd4dedbf989422d62b0dd7984b5c)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_12903eee41d9d214c036e0a0fb14679e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_12903eee41d9d214c036e0a0fb14679e.setIcon(icon_8c128eff155b6b657173dbb73bbc7804);
+            
+    
+            var marker_c6f999184a5ffc2ff08e6c52bab59dcd = L.marker(
+                [25.04287, 121.5864],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_1c424cc6ce4777a7ff55acaaf749ce21 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7f7dcc638acd0adbbf495e9cb9756c3d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_98d6d4f900a9cebc5fa1a2c8fef5a521 = $(`<div id="html_98d6d4f900a9cebc5fa1a2c8fef5a521" style="width: 100.0%; height: 100.0%;">Nangang Dist.</div>`)[0];
+                popup_7f7dcc638acd0adbbf495e9cb9756c3d.setContent(html_98d6d4f900a9cebc5fa1a2c8fef5a521);
+            
+        
+
+        marker_c6f999184a5ffc2ff08e6c52bab59dcd.bindPopup(popup_7f7dcc638acd0adbbf495e9cb9756c3d)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_c6f999184a5ffc2ff08e6c52bab59dcd.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c6f999184a5ffc2ff08e6c52bab59dcd.setIcon(icon_1c424cc6ce4777a7ff55acaaf749ce21);
+            
+    
+            var marker_b535f5332c74711801067f8d4630f465 = L.marker(
+                [25.047425, 121.613706],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_dc8f158f354aceee029548a71bc37af4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_745a2368c1c75575730d494ad99cf444 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8fc21828e91031560fadeea32755371f = $(`<div id="html_8fc21828e91031560fadeea32755371f" style="width: 100.0%; height: 100.0%;">Nangang Dist.</div>`)[0];
+                popup_745a2368c1c75575730d494ad99cf444.setContent(html_8fc21828e91031560fadeea32755371f);
+            
+        
+
+        marker_b535f5332c74711801067f8d4630f465.bindPopup(popup_745a2368c1c75575730d494ad99cf444)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_b535f5332c74711801067f8d4630f465.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_b535f5332c74711801067f8d4630f465.setIcon(icon_dc8f158f354aceee029548a71bc37af4);
+            
+    
+            var marker_90b2f16851c6935a772fb23c9964c3c9 = L.marker(
+                [25.04431, 121.58174],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_7e5177471ee19bb0e96edd6a46cc2c39 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_73ae24e063e2f83fbf3694176e7ff481 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6ba76794b799132e98c1471457a088d1 = $(`<div id="html_6ba76794b799132e98c1471457a088d1" style="width: 100.0%; height: 100.0%;">Xinyi Dist.</div>`)[0];
+                popup_73ae24e063e2f83fbf3694176e7ff481.setContent(html_6ba76794b799132e98c1471457a088d1);
+            
+        
+
+        marker_90b2f16851c6935a772fb23c9964c3c9.bindPopup(popup_73ae24e063e2f83fbf3694176e7ff481)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_90b2f16851c6935a772fb23c9964c3c9.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_90b2f16851c6935a772fb23c9964c3c9.setIcon(icon_7e5177471ee19bb0e96edd6a46cc2c39);
+            
+    
+            var marker_2abf75687adb8ab5a67565d0b6439619 = L.marker(
+                [25.035639, 121.614154],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_d9cd3ad18ec54800f1692217674e1cf4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_94e7f53aea2c11862e3b9ca62f949c39 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ae01ec2b9a1fcc18945151b7da320192 = $(`<div id="html_ae01ec2b9a1fcc18945151b7da320192" style="width: 100.0%; height: 100.0%;">Nangang Dist.</div>`)[0];
+                popup_94e7f53aea2c11862e3b9ca62f949c39.setContent(html_ae01ec2b9a1fcc18945151b7da320192);
+            
+        
+
+        marker_2abf75687adb8ab5a67565d0b6439619.bindPopup(popup_94e7f53aea2c11862e3b9ca62f949c39)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_2abf75687adb8ab5a67565d0b6439619.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2abf75687adb8ab5a67565d0b6439619.setIcon(icon_d9cd3ad18ec54800f1692217674e1cf4);
+            
+    
+            var marker_02eac408eb6ce3d7c17467875776c363 = L.marker(
+                [25.05973, 121.616187],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_fdeff2ec04ec230f77f966c5c91c0d01 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_72fffaa0523505937ced5562d12befae = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c6a7a6cc98292e3976b1776f87cc47e2 = $(`<div id="html_c6a7a6cc98292e3976b1776f87cc47e2" style="width: 100.0%; height: 100.0%;">Nangang Dist.</div>`)[0];
+                popup_72fffaa0523505937ced5562d12befae.setContent(html_c6a7a6cc98292e3976b1776f87cc47e2);
+            
+        
+
+        marker_02eac408eb6ce3d7c17467875776c363.bindPopup(popup_72fffaa0523505937ced5562d12befae)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_02eac408eb6ce3d7c17467875776c363.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_02eac408eb6ce3d7c17467875776c363.setIcon(icon_fdeff2ec04ec230f77f966c5c91c0d01);
+            
+    
+            var marker_0e3a3c886edbe9f3779efdd1724423f5 = L.marker(
+                [25.01476, 121.534538],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_eda221c823e932bc8a3a5b28ea0d50d2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_eea8b89cbbdbd8ca0885177a6a3cf43b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_acaa82f408695cab0696c30c9600f5c9 = $(`<div id="html_acaa82f408695cab0696c30c9600f5c9" style="width: 100.0%; height: 100.0%;">Daan Dist.</div>`)[0];
+                popup_eea8b89cbbdbd8ca0885177a6a3cf43b.setContent(html_acaa82f408695cab0696c30c9600f5c9);
+            
+        
+
+        marker_0e3a3c886edbe9f3779efdd1724423f5.bindPopup(popup_eea8b89cbbdbd8ca0885177a6a3cf43b)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_0e3a3c886edbe9f3779efdd1724423f5.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0e3a3c886edbe9f3779efdd1724423f5.setIcon(icon_eda221c823e932bc8a3a5b28ea0d50d2);
+            
+    
+            var marker_833f1c9664778f68ea819b9377a8ac90 = L.marker(
+                [25.056504, 121.611389],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_eb591e3b0c1b7b6e9438882ba86456a0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0d7a93bb7a49ec25fe77f5d2aed645d6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6c1cb9f1cb96ea7e2f15f7985def2891 = $(`<div id="html_6c1cb9f1cb96ea7e2f15f7985def2891" style="width: 100.0%; height: 100.0%;">Nangang Dist.</div>`)[0];
+                popup_0d7a93bb7a49ec25fe77f5d2aed645d6.setContent(html_6c1cb9f1cb96ea7e2f15f7985def2891);
+            
+        
+
+        marker_833f1c9664778f68ea819b9377a8ac90.bindPopup(popup_0d7a93bb7a49ec25fe77f5d2aed645d6)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_833f1c9664778f68ea819b9377a8ac90.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_833f1c9664778f68ea819b9377a8ac90.setIcon(icon_eb591e3b0c1b7b6e9438882ba86456a0);
+            
+    
+            var marker_1b0241746329459fd8fed36c73d9fd9d = L.marker(
+                [25.042275, 121.533939],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_0f11eff3c34d5fb0490de6eddb18d13d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_661ce4da19453c8dea8790eae8b8b83f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c1b9c008f745711a9ed8fb2a3d0b7a4f = $(`<div id="html_c1b9c008f745711a9ed8fb2a3d0b7a4f" style="width: 100.0%; height: 100.0%;">Daan Dist.</div>`)[0];
+                popup_661ce4da19453c8dea8790eae8b8b83f.setContent(html_c1b9c008f745711a9ed8fb2a3d0b7a4f);
+            
+        
+
+        marker_1b0241746329459fd8fed36c73d9fd9d.bindPopup(popup_661ce4da19453c8dea8790eae8b8b83f)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_1b0241746329459fd8fed36c73d9fd9d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_1b0241746329459fd8fed36c73d9fd9d.setIcon(icon_0f11eff3c34d5fb0490de6eddb18d13d);
+            
+    
+            var marker_f43f3a7ae3355bd80757272dd93d446c = L.marker(
+                [25.05247, 121.608202],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_a491ab168009d5c8d78e3d065bf74b01 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7c70f15b99420a53a97db35a7b25dbf8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2d326f6043c084813902f6423fa8edc6 = $(`<div id="html_2d326f6043c084813902f6423fa8edc6" style="width: 100.0%; height: 100.0%;">Nangang Dist.</div>`)[0];
+                popup_7c70f15b99420a53a97db35a7b25dbf8.setContent(html_2d326f6043c084813902f6423fa8edc6);
+            
+        
+
+        marker_f43f3a7ae3355bd80757272dd93d446c.bindPopup(popup_7c70f15b99420a53a97db35a7b25dbf8)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_f43f3a7ae3355bd80757272dd93d446c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f43f3a7ae3355bd80757272dd93d446c.setIcon(icon_a491ab168009d5c8d78e3d065bf74b01);
+            
+    
+            var marker_18bea34a45ea334a96761eed15e7f69a = L.marker(
+                [25.040901, 121.548252],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_deb7ea7f998f230151e1f619d84566f3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5949c952bd2a342729bbb4c90f877e98 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_92ffa82d953b3432d28939a6476bda93 = $(`<div id="html_92ffa82d953b3432d28939a6476bda93" style="width: 100.0%; height: 100.0%;">Daan Dist.</div>`)[0];
+                popup_5949c952bd2a342729bbb4c90f877e98.setContent(html_92ffa82d953b3432d28939a6476bda93);
+            
+        
+
+        marker_18bea34a45ea334a96761eed15e7f69a.bindPopup(popup_5949c952bd2a342729bbb4c90f877e98)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_18bea34a45ea334a96761eed15e7f69a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_18bea34a45ea334a96761eed15e7f69a.setIcon(icon_deb7ea7f998f230151e1f619d84566f3);
+            
+    
+            var marker_73cc86e7c3f0410df80d34054273b3c8 = L.marker(
+                [25.062002, 121.560186],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_44e456c16054d4ea7c07d47e661aea93 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_23a660922c33c699a221cefd42e7024f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_27a34505220bd1f56abd3755d02b362d = $(`<div id="html_27a34505220bd1f56abd3755d02b362d" style="width: 100.0%; height: 100.0%;">Songshan Dist.</div>`)[0];
+                popup_23a660922c33c699a221cefd42e7024f.setContent(html_27a34505220bd1f56abd3755d02b362d);
+            
+        
+
+        marker_73cc86e7c3f0410df80d34054273b3c8.bindPopup(popup_23a660922c33c699a221cefd42e7024f)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_73cc86e7c3f0410df80d34054273b3c8.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_73cc86e7c3f0410df80d34054273b3c8.setIcon(icon_44e456c16054d4ea7c07d47e661aea93);
+            
+    
+            var marker_14bbec5d325473e3e13d468dc3886ea2 = L.marker(
+                [25.065031, 121.536775],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_940efbba4a1cb7075d2522d226b8a0f0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e584ccf1a62f98f4618d3e3d2c654a13 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2c0a27ed7194d859f256717d86461a90 = $(`<div id="html_2c0a27ed7194d859f256717d86461a90" style="width: 100.0%; height: 100.0%;">Zhongshan Dist.</div>`)[0];
+                popup_e584ccf1a62f98f4618d3e3d2c654a13.setContent(html_2c0a27ed7194d859f256717d86461a90);
+            
+        
+
+        marker_14bbec5d325473e3e13d468dc3886ea2.bindPopup(popup_e584ccf1a62f98f4618d3e3d2c654a13)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_14bbec5d325473e3e13d468dc3886ea2.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_14bbec5d325473e3e13d468dc3886ea2.setIcon(icon_940efbba4a1cb7075d2522d226b8a0f0);
+            
+    
+            var marker_61a38d7cbf2dfc181fb20507bef1e7f3 = L.marker(
+                [25.054761, 121.536925],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_dd993c06a8a734af917f636176cb4b49 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0ac436e0c8f039f3f7ae236bad57717e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3dff8b2fb8330660c14ac1162a8a92cf = $(`<div id="html_3dff8b2fb8330660c14ac1162a8a92cf" style="width: 100.0%; height: 100.0%;">Zhongshan Dist.</div>`)[0];
+                popup_0ac436e0c8f039f3f7ae236bad57717e.setContent(html_3dff8b2fb8330660c14ac1162a8a92cf);
+            
+        
+
+        marker_61a38d7cbf2dfc181fb20507bef1e7f3.bindPopup(popup_0ac436e0c8f039f3f7ae236bad57717e)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_61a38d7cbf2dfc181fb20507bef1e7f3.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_61a38d7cbf2dfc181fb20507bef1e7f3.setIcon(icon_dd993c06a8a734af917f636176cb4b49);
+            
+    
+            var marker_c4c203d7927eb53847d027f3a2fa573d = L.marker(
+                [25.044781, 121.536609],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_662f949217bc675272180ace2b6b1fe0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7b09b42f290920057877c2b428b307ae = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_348f77843776425649e31d64c9e15638 = $(`<div id="html_348f77843776425649e31d64c9e15638" style="width: 100.0%; height: 100.0%;">Zhongshan Dist.</div>`)[0];
+                popup_7b09b42f290920057877c2b428b307ae.setContent(html_348f77843776425649e31d64c9e15638);
+            
+        
+
+        marker_c4c203d7927eb53847d027f3a2fa573d.bindPopup(popup_7b09b42f290920057877c2b428b307ae)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_c4c203d7927eb53847d027f3a2fa573d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c4c203d7927eb53847d027f3a2fa573d.setIcon(icon_662f949217bc675272180ace2b6b1fe0);
+            
+    
+            var marker_bfe021dd8f197b45f5f0eb590033739a = L.marker(
+                [25.028798, 121.538073],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_0c386e3ce1814c2a8b69b2c8e8d653c8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2083ba28584c2c0dcbb6bd34daa12344 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_438b797a6c1e31a5774d27308b954ddc = $(`<div id="html_438b797a6c1e31a5774d27308b954ddc" style="width: 100.0%; height: 100.0%;">Daan Dist.</div>`)[0];
+                popup_2083ba28584c2c0dcbb6bd34daa12344.setContent(html_438b797a6c1e31a5774d27308b954ddc);
+            
+        
+
+        marker_bfe021dd8f197b45f5f0eb590033739a.bindPopup(popup_2083ba28584c2c0dcbb6bd34daa12344)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_bfe021dd8f197b45f5f0eb590033739a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_bfe021dd8f197b45f5f0eb590033739a.setIcon(icon_0c386e3ce1814c2a8b69b2c8e8d653c8);
+            
+    
+            var marker_5c1b5b8b2be54f1a5539137033f724fe = L.marker(
+                [25.028798, 121.549408],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_7c7e79c52f952bcb9f601a9269193312 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a1defc730830a01545fa2ee1707cb5df = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_222a3af98a5c017d1ed76c00bacd81f9 = $(`<div id="html_222a3af98a5c017d1ed76c00bacd81f9" style="width: 100.0%; height: 100.0%;">Taipei Stadium</div>`)[0];
+                popup_a1defc730830a01545fa2ee1707cb5df.setContent(html_222a3af98a5c017d1ed76c00bacd81f9);
+            
+        
+
+        marker_5c1b5b8b2be54f1a5539137033f724fe.bindPopup(popup_a1defc730830a01545fa2ee1707cb5df)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_5c1b5b8b2be54f1a5539137033f724fe.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5c1b5b8b2be54f1a5539137033f724fe.setIcon(icon_7c7e79c52f952bcb9f601a9269193312);
+            
+    
+            var marker_18736dacb74cc37ac3bfb1bd1094e897 = L.marker(
+                [25.038954, 121.522334],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_d4345f755023d501464a6c4efa09d0ca = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b8b11e191453b5126585705bdb515cb5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_047875c242f34bee005ed9b6c418b0ac = $(`<div id="html_047875c242f34bee005ed9b6c418b0ac" style="width: 100.0%; height: 100.0%;">Zhongzheng Dist.</div>`)[0];
+                popup_b8b11e191453b5126585705bdb515cb5.setContent(html_047875c242f34bee005ed9b6c418b0ac);
+            
+        
+
+        marker_18736dacb74cc37ac3bfb1bd1094e897.bindPopup(popup_b8b11e191453b5126585705bdb515cb5)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_18736dacb74cc37ac3bfb1bd1094e897.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_18736dacb74cc37ac3bfb1bd1094e897.setIcon(icon_d4345f755023d501464a6c4efa09d0ca);
+            
+    
+            var marker_859db4670cb9952eec91401b2f95c2b0 = L.marker(
+                [25.026217, 121.53519],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_88b4506a47921e10502f1827fcf89eeb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b7e72baf0f2dfe7c79b1b103887b5b13 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6486cbe16c08ccbf509c16f817d954cf = $(`<div id="html_6486cbe16c08ccbf509c16f817d954cf" style="width: 100.0%; height: 100.0%;">Daan Dist.</div>`)[0];
+                popup_b7e72baf0f2dfe7c79b1b103887b5b13.setContent(html_6486cbe16c08ccbf509c16f817d954cf);
+            
+        
+
+        marker_859db4670cb9952eec91401b2f95c2b0.bindPopup(popup_b7e72baf0f2dfe7c79b1b103887b5b13)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_859db4670cb9952eec91401b2f95c2b0.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_859db4670cb9952eec91401b2f95c2b0.setIcon(icon_88b4506a47921e10502f1827fcf89eeb);
+            
+    
+            var marker_06704424ec08cd6115d510b5c860d782 = L.marker(
+                [25.045267, 121.5222],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_bebd8790eae5a94cad857d124a9727c9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5a1356d9e67dda9e71f6c83ae16bb49f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c26f765e1c54424efe31c1446457e99e = $(`<div id="html_c26f765e1c54424efe31c1446457e99e" style="width: 100.0%; height: 100.0%;">Zhongzheng Dist.</div>`)[0];
+                popup_5a1356d9e67dda9e71f6c83ae16bb49f.setContent(html_c26f765e1c54424efe31c1446457e99e);
+            
+        
+
+        marker_06704424ec08cd6115d510b5c860d782.bindPopup(popup_5a1356d9e67dda9e71f6c83ae16bb49f)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_06704424ec08cd6115d510b5c860d782.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_06704424ec08cd6115d510b5c860d782.setIcon(icon_bebd8790eae5a94cad857d124a9727c9);
+            
+    
+            var marker_ca9493dd5356a413e3b66b6ba2d6a62d = L.marker(
+                [25.052227, 121.525805],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_fcbf39393349999bd51ec08a2d56ed36 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2018c0d335fde69e6c3b0c7634abcce4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_81327bb0f7a9e7f3be2d429959c664f7 = $(`<div id="html_81327bb0f7a9e7f3be2d429959c664f7" style="width: 100.0%; height: 100.0%;">Zhongshan Dist.</div>`)[0];
+                popup_2018c0d335fde69e6c3b0c7634abcce4.setContent(html_81327bb0f7a9e7f3be2d429959c664f7);
+            
+        
+
+        marker_ca9493dd5356a413e3b66b6ba2d6a62d.bindPopup(popup_2018c0d335fde69e6c3b0c7634abcce4)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_ca9493dd5356a413e3b66b6ba2d6a62d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_ca9493dd5356a413e3b66b6ba2d6a62d.setIcon(icon_fcbf39393349999bd51ec08a2d56ed36);
+            
+    
+            var marker_6de2b8ce438487d05e7b0ae01a1f7e74 = L.marker(
+                [25.064317, 121.533487],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_4d4cf0189f195c285bde7991175adb21 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8dbbd3f7a2fe7c71ea622a9a37f6122b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6e15f86239a80147c0b3661cd73d2f21 = $(`<div id="html_6e15f86239a80147c0b3661cd73d2f21" style="width: 100.0%; height: 100.0%;">Zhongshan Dist.</div>`)[0];
+                popup_8dbbd3f7a2fe7c71ea622a9a37f6122b.setContent(html_6e15f86239a80147c0b3661cd73d2f21);
+            
+        
+
+        marker_6de2b8ce438487d05e7b0ae01a1f7e74.bindPopup(popup_8dbbd3f7a2fe7c71ea622a9a37f6122b)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_6de2b8ce438487d05e7b0ae01a1f7e74.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_6de2b8ce438487d05e7b0ae01a1f7e74.setIcon(icon_4d4cf0189f195c285bde7991175adb21);
+            
+    
+            var marker_e4f3b0fbeb162ea9004671c2f419c93e = L.marker(
+                [25.0131, 121.539723],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_80b85d772c6f8e86874073286be197bd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b453f7da0df737c0d313e447f278ed56 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ca66d327f82a2dcb893530b0bcbfab65 = $(`<div id="html_ca66d327f82a2dcb893530b0bcbfab65" style="width: 100.0%; height: 100.0%;">Daan Dist.</div>`)[0];
+                popup_b453f7da0df737c0d313e447f278ed56.setContent(html_ca66d327f82a2dcb893530b0bcbfab65);
+            
+        
+
+        marker_e4f3b0fbeb162ea9004671c2f419c93e.bindPopup(popup_b453f7da0df737c0d313e447f278ed56)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_e4f3b0fbeb162ea9004671c2f419c93e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e4f3b0fbeb162ea9004671c2f419c93e.setIcon(icon_80b85d772c6f8e86874073286be197bd);
+            
+    
+            var marker_4950af5410917be27b1f1ec9582af7c1 = L.marker(
+                [25.026827, 121.520258],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_447f33b64a92a8b98deb9e61acd0a154 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c6ecc39d6297d7b9d9114f3553915339 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7717493c46757e81f98b2fe94dadcd6f = $(`<div id="html_7717493c46757e81f98b2fe94dadcd6f" style="width: 100.0%; height: 100.0%;">Nanchang Park</div>`)[0];
+                popup_c6ecc39d6297d7b9d9114f3553915339.setContent(html_7717493c46757e81f98b2fe94dadcd6f);
+            
+        
+
+        marker_4950af5410917be27b1f1ec9582af7c1.bindPopup(popup_c6ecc39d6297d7b9d9114f3553915339)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_4950af5410917be27b1f1ec9582af7c1.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4950af5410917be27b1f1ec9582af7c1.setIcon(icon_447f33b64a92a8b98deb9e61acd0a154);
+            
+    
+            var marker_a7984a6f5b70d052b916ef2c77b9f5cf = L.marker(
+                [25.037569, 121.545632],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_488912c6eb74540b6d51e0b6f8702a9f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_371ea69ca501702519308a2bb0492522 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0117b58a4a06424587da67dc7ee40a0b = $(`<div id="html_0117b58a4a06424587da67dc7ee40a0b" style="width: 100.0%; height: 100.0%;">Taipei City Hospital Renai Branch</div>`)[0];
+                popup_371ea69ca501702519308a2bb0492522.setContent(html_0117b58a4a06424587da67dc7ee40a0b);
+            
+        
+
+        marker_a7984a6f5b70d052b916ef2c77b9f5cf.bindPopup(popup_371ea69ca501702519308a2bb0492522)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_a7984a6f5b70d052b916ef2c77b9f5cf.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_a7984a6f5b70d052b916ef2c77b9f5cf.setIcon(icon_488912c6eb74540b6d51e0b6f8702a9f);
+            
+    
+            var marker_96dcfc5c2fdcf4fe5d81039ae93b9c93 = L.marker(
+                [25.037569, 121.517029],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_ff3e06bf0c6cb7875b4f37ed89f43d15 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4b0cdd83234cd6f75e9ca0a959882e61 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3aef69516755b808da459b2844553022 = $(`<div id="html_3aef69516755b808da459b2844553022" style="width: 100.0%; height: 100.0%;">National Central Library</div>`)[0];
+                popup_4b0cdd83234cd6f75e9ca0a959882e61.setContent(html_3aef69516755b808da459b2844553022);
+            
+        
+
+        marker_96dcfc5c2fdcf4fe5d81039ae93b9c93.bindPopup(popup_4b0cdd83234cd6f75e9ca0a959882e61)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_96dcfc5c2fdcf4fe5d81039ae93b9c93.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_96dcfc5c2fdcf4fe5d81039ae93b9c93.setIcon(icon_ff3e06bf0c6cb7875b4f37ed89f43d15);
+            
+    
+            var marker_a30c6d2d4c7729f2d3753ebac2f55555 = L.marker(
+                [25.037569, 121.502708],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_80b70ba944adbb2c15b068f95d48edf0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3b350f02afb7e8a7ed0a1c3b9e3d1a7a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_67ded697094e1094bcb4a43ad046c101 = $(`<div id="html_67ded697094e1094bcb4a43ad046c101" style="width: 100.0%; height: 100.0%;">Youth Park(Exit 3)</div>`)[0];
+                popup_3b350f02afb7e8a7ed0a1c3b9e3d1a7a.setContent(html_67ded697094e1094bcb4a43ad046c101);
+            
+        
+
+        marker_a30c6d2d4c7729f2d3753ebac2f55555.bindPopup(popup_3b350f02afb7e8a7ed0a1c3b9e3d1a7a)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_a30c6d2d4c7729f2d3753ebac2f55555.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_a30c6d2d4c7729f2d3753ebac2f55555.setIcon(icon_80b70ba944adbb2c15b068f95d48edf0);
+            
+    
+            var marker_47c885c1379d97ed623f65ab9d5d13d9 = L.marker(
+                [25.007528, 121.537188],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_94dcdd30b0931f8b311934bb86e99dfe = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dcd80d845f7edd9ca830785acb07a016 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_556d95b77ba4cb6efa3c52505e824a7c = $(`<div id="html_556d95b77ba4cb6efa3c52505e824a7c" style="width: 100.0%; height: 100.0%;">Wenshan Dist.</div>`)[0];
+                popup_dcd80d845f7edd9ca830785acb07a016.setContent(html_556d95b77ba4cb6efa3c52505e824a7c);
+            
+        
+
+        marker_47c885c1379d97ed623f65ab9d5d13d9.bindPopup(popup_dcd80d845f7edd9ca830785acb07a016)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_47c885c1379d97ed623f65ab9d5d13d9.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_47c885c1379d97ed623f65ab9d5d13d9.setIcon(icon_94dcdd30b0931f8b311934bb86e99dfe);
+            
+    
+            var marker_0147f4a11acba65b3dcea4a2bfade114 = L.marker(
+                [25.042973, 121.516428],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_de4fc57acad73b0cf38b19f8554af06c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1c0e1b44ffe0d74342e22bad7d24c060 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ee5fb1fc180776d4a9d5bd9534d97698 = $(`<div id="html_ee5fb1fc180776d4a9d5bd9534d97698" style="width: 100.0%; height: 100.0%;">Zhongzheng Dist.</div>`)[0];
+                popup_1c0e1b44ffe0d74342e22bad7d24c060.setContent(html_ee5fb1fc180776d4a9d5bd9534d97698);
+            
+        
+
+        marker_0147f4a11acba65b3dcea4a2bfade114.bindPopup(popup_1c0e1b44ffe0d74342e22bad7d24c060)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_0147f4a11acba65b3dcea4a2bfade114.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0147f4a11acba65b3dcea4a2bfade114.setIcon(icon_de4fc57acad73b0cf38b19f8554af06c);
+            
+    
+            var marker_cb86ccab9c65d98161ad76dbc30350ba = L.marker(
+                [25.025865, 121.506536],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_ebe2109daae08e38dfdd673c490a1de7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_da2ee5602148ef88eb996b6d69ababf9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_799533b8c5291d97063b04dedf1d1acb = $(`<div id="html_799533b8c5291d97063b04dedf1d1acb" style="width: 100.0%; height: 100.0%;">Wanhua Dist.</div>`)[0];
+                popup_da2ee5602148ef88eb996b6d69ababf9.setContent(html_799533b8c5291d97063b04dedf1d1acb);
+            
+        
+
+        marker_cb86ccab9c65d98161ad76dbc30350ba.bindPopup(popup_da2ee5602148ef88eb996b6d69ababf9)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_cb86ccab9c65d98161ad76dbc30350ba.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_cb86ccab9c65d98161ad76dbc30350ba.setIcon(icon_ebe2109daae08e38dfdd673c490a1de7);
+            
+    
+            var marker_572f23f7412148f8a4e8e69212635729 = L.marker(
+                [24.999837, 121.547778],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_79c576b3a105732d12cc61030ef988c0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_501391ebee24c51568cf37e4a90c345d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_abbb332d602e6538ed567e59d29ac842 = $(`<div id="html_abbb332d602e6538ed567e59d29ac842" style="width: 100.0%; height: 100.0%;">Wenshan Dist.</div>`)[0];
+                popup_501391ebee24c51568cf37e4a90c345d.setContent(html_abbb332d602e6538ed567e59d29ac842);
+            
+        
+
+        marker_572f23f7412148f8a4e8e69212635729.bindPopup(popup_501391ebee24c51568cf37e4a90c345d)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_572f23f7412148f8a4e8e69212635729.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_572f23f7412148f8a4e8e69212635729.setIcon(icon_79c576b3a105732d12cc61030ef988c0);
+            
+    
+            var marker_4fdd5ad5cbf0a1419f2490b27a5e92db = L.marker(
+                [24.999837, 121.561645],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_cbad5db6663c62e97bc68a5a8748c3c8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0c6faf88e95a7b3c9a2cf1f1bb43951c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c4de2e5931e6cba79b9a80d123b95537 = $(`<div id="html_c4de2e5931e6cba79b9a80d123b95537" style="width: 100.0%; height: 100.0%;">MRT Taipei 101/World Trade Center Sta.</div>`)[0];
+                popup_0c6faf88e95a7b3c9a2cf1f1bb43951c.setContent(html_c4de2e5931e6cba79b9a80d123b95537);
+            
+        
+
+        marker_4fdd5ad5cbf0a1419f2490b27a5e92db.bindPopup(popup_0c6faf88e95a7b3c9a2cf1f1bb43951c)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_4fdd5ad5cbf0a1419f2490b27a5e92db.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4fdd5ad5cbf0a1419f2490b27a5e92db.setIcon(icon_cbad5db6663c62e97bc68a5a8748c3c8);
+            
+    
+            var marker_3647a27b9e5a5fe10df194e817a8f3c1 = L.marker(
+                [25.032985, 121.554204],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_57eb0722d9cac10f8c1f741bb7c4dd73 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5eeec3957a49e22abb471faae6a7b461 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1e33357c70ba1248e91288b46bc98bdc = $(`<div id="html_1e33357c70ba1248e91288b46bc98bdc" style="width: 100.0%; height: 100.0%;">Daan Dist.</div>`)[0];
+                popup_5eeec3957a49e22abb471faae6a7b461.setContent(html_1e33357c70ba1248e91288b46bc98bdc);
+            
+        
+
+        marker_3647a27b9e5a5fe10df194e817a8f3c1.bindPopup(popup_5eeec3957a49e22abb471faae6a7b461)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_3647a27b9e5a5fe10df194e817a8f3c1.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_3647a27b9e5a5fe10df194e817a8f3c1.setIcon(icon_57eb0722d9cac10f8c1f741bb7c4dd73);
+            
+    
+            var marker_b1e53b036a1849e4beac6e13997132b1 = L.marker(
+                [25.048611, 121.529346],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_56023ada18630edce50bd545507262c7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7663c06cfb0c8e4a676d4319a49e98e9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8e38134a7382b2bfbc128396bf76b32f = $(`<div id="html_8e38134a7382b2bfbc128396bf76b32f" style="width: 100.0%; height: 100.0%;">Zhongshan Dist.</div>`)[0];
+                popup_7663c06cfb0c8e4a676d4319a49e98e9.setContent(html_8e38134a7382b2bfbc128396bf76b32f);
+            
+        
+
+        marker_b1e53b036a1849e4beac6e13997132b1.bindPopup(popup_7663c06cfb0c8e4a676d4319a49e98e9)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_b1e53b036a1849e4beac6e13997132b1.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_b1e53b036a1849e4beac6e13997132b1.setIcon(icon_56023ada18630edce50bd545507262c7);
+            
+    
+            var marker_24afc06884595864f4cbc7a263cee3cb = L.marker(
+                [25.072228, 121.510195],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_146054f56732d7ac7bd332cae67421d2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dc8b29b760826a6f1e416ace3d4fa621 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e30bc739cca4cb2f2972a71351b84d70 = $(`<div id="html_e30bc739cca4cb2f2972a71351b84d70" style="width: 100.0%; height: 100.0%;">Datong Dist.</div>`)[0];
+                popup_dc8b29b760826a6f1e416ace3d4fa621.setContent(html_e30bc739cca4cb2f2972a71351b84d70);
+            
+        
+
+        marker_24afc06884595864f4cbc7a263cee3cb.bindPopup(popup_dc8b29b760826a6f1e416ace3d4fa621)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_24afc06884595864f4cbc7a263cee3cb.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_24afc06884595864f4cbc7a263cee3cb.setIcon(icon_146054f56732d7ac7bd332cae67421d2);
+            
+    
+            var marker_52ec92f4e18d4f74872a7dff73dc6702 = L.marker(
+                [25.033817, 121.530547],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_92bcdac2f609b25073bd157748bf9df1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3318874c2a4a47db1e859256b2bcc6c8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8ed6df934a5a116b98596b634813bbf1 = $(`<div id="html_8ed6df934a5a116b98596b634813bbf1" style="width: 100.0%; height: 100.0%;">Zhongzheng Dist.</div>`)[0];
+                popup_3318874c2a4a47db1e859256b2bcc6c8.setContent(html_8ed6df934a5a116b98596b634813bbf1);
+            
+        
+
+        marker_52ec92f4e18d4f74872a7dff73dc6702.bindPopup(popup_3318874c2a4a47db1e859256b2bcc6c8)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_52ec92f4e18d4f74872a7dff73dc6702.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_52ec92f4e18d4f74872a7dff73dc6702.setIcon(icon_92bcdac2f609b25073bd157748bf9df1);
+            
+    
+            var marker_513739d4bd129fc441c0a80203e2919d = L.marker(
+                [25.0300508, 121.557635],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_25bb5caa3409c6c349be6a83575bab3a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_19f1ff4e8b8f05cc04a87ba945735664 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a78a4a3dae153be415a73215873e3855 = $(`<div id="html_a78a4a3dae153be415a73215873e3855" style="width: 100.0%; height: 100.0%;">Xinyi Dist.</div>`)[0];
+                popup_19f1ff4e8b8f05cc04a87ba945735664.setContent(html_a78a4a3dae153be415a73215873e3855);
+            
+        
+
+        marker_513739d4bd129fc441c0a80203e2919d.bindPopup(popup_19f1ff4e8b8f05cc04a87ba945735664)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_513739d4bd129fc441c0a80203e2919d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_513739d4bd129fc441c0a80203e2919d.setIcon(icon_25bb5caa3409c6c349be6a83575bab3a);
+            
+    
+            var marker_e8a3b55683856e14eaf804100002f7dd = L.marker(
+                [25.056387, 121.527522],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_75a5d006c448253e896c25dbb08cca3e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_70d67a44144fc74c27b60a0349055969 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a7a74d1e55b3cc967515fdb40d4ff8d8 = $(`<div id="html_a7a74d1e55b3cc967515fdb40d4ff8d8" style="width: 100.0%; height: 100.0%;">Zhongshan Dist.</div>`)[0];
+                popup_70d67a44144fc74c27b60a0349055969.setContent(html_a7a74d1e55b3cc967515fdb40d4ff8d8);
+            
+        
+
+        marker_e8a3b55683856e14eaf804100002f7dd.bindPopup(popup_70d67a44144fc74c27b60a0349055969)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_e8a3b55683856e14eaf804100002f7dd.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e8a3b55683856e14eaf804100002f7dd.setIcon(icon_75a5d006c448253e896c25dbb08cca3e);
+            
+    
+            var marker_c4a686b7cd2206762736278e19f0c0e1 = L.marker(
+                [25.059147, 121.56297],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_44890c4867c3610fff46f1bb6899f098 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a214e812af9bbee2e815c145ab882eda = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_27b69f9cbe4d77ab185c782eee09512a = $(`<div id="html_27b69f9cbe4d77ab185c782eee09512a" style="width: 100.0%; height: 100.0%;">Songshan Dist.</div>`)[0];
+                popup_a214e812af9bbee2e815c145ab882eda.setContent(html_27b69f9cbe4d77ab185c782eee09512a);
+            
+        
+
+        marker_c4a686b7cd2206762736278e19f0c0e1.bindPopup(popup_a214e812af9bbee2e815c145ab882eda)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_c4a686b7cd2206762736278e19f0c0e1.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c4a686b7cd2206762736278e19f0c0e1.setIcon(icon_44890c4867c3610fff46f1bb6899f098);
+            
+    
+            var marker_f8aef6e19d04924107a7d16b16cbea63 = L.marker(
+                [25.071824, 121.519287],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_ca57fb7e22012e1831abecb172e9984f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_85f883f0cc1ceae6bf8752c7a1a418cd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4b495b2f5319ecdc06f76f7a4aa6d264 = $(`<div id="html_4b495b2f5319ecdc06f76f7a4aa6d264" style="width: 100.0%; height: 100.0%;">Datong Dist.</div>`)[0];
+                popup_85f883f0cc1ceae6bf8752c7a1a418cd.setContent(html_4b495b2f5319ecdc06f76f7a4aa6d264);
+            
+        
+
+        marker_f8aef6e19d04924107a7d16b16cbea63.bindPopup(popup_85f883f0cc1ceae6bf8752c7a1a418cd)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_f8aef6e19d04924107a7d16b16cbea63.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f8aef6e19d04924107a7d16b16cbea63.setIcon(icon_ca57fb7e22012e1831abecb172e9984f);
+            
+    
+            var marker_407430ee55bbe493f226fa0c293c2792 = L.marker(
+                [25.061285, 121.520205],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_4bc6a1e051694bf4b26d4aa4feb3b1bc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d5fbd0275d26d310887c30ad0370dd00 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4a273fc0cbdd28fcb1d7bdb33621fd66 = $(`<div id="html_4a273fc0cbdd28fcb1d7bdb33621fd66" style="width: 100.0%; height: 100.0%;">MRT Minquan W.Rd. Sta.(Exit 3)</div>`)[0];
+                popup_d5fbd0275d26d310887c30ad0370dd00.setContent(html_4a273fc0cbdd28fcb1d7bdb33621fd66);
+            
+        
+
+        marker_407430ee55bbe493f226fa0c293c2792.bindPopup(popup_d5fbd0275d26d310887c30ad0370dd00)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_407430ee55bbe493f226fa0c293c2792.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_407430ee55bbe493f226fa0c293c2792.setIcon(icon_4bc6a1e051694bf4b26d4aa4feb3b1bc);
+            
+    
+            var marker_ff374a0420175f70f95da15144061f03 = L.marker(
+                [25.02751, 121.495869],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_58135b2e27f2e38a646909c7b12747bc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7f15ba664dd02f94fe005c8346ffdc17 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8c96f77eed2054d57e50a3f8e2dfc8aa = $(`<div id="html_8c96f77eed2054d57e50a3f8e2dfc8aa" style="width: 100.0%; height: 100.0%;">Wanhua Dist.</div>`)[0];
+                popup_7f15ba664dd02f94fe005c8346ffdc17.setContent(html_8c96f77eed2054d57e50a3f8e2dfc8aa);
+            
+        
+
+        marker_ff374a0420175f70f95da15144061f03.bindPopup(popup_7f15ba664dd02f94fe005c8346ffdc17)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_ff374a0420175f70f95da15144061f03.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_ff374a0420175f70f95da15144061f03.setIcon(icon_58135b2e27f2e38a646909c7b12747bc);
+            
+    
+            var marker_90448a217c8005843f8dec15d8be8412 = L.marker(
+                [25.020547, 121.528552],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_e8831eb30f56af7703652372d8c1a2a6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a5f0fabd17c24f0f8b87a7797d1e018f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_56454fcf836d804669a3e77efe33887a = $(`<div id="html_56454fcf836d804669a3e77efe33887a" style="width: 100.0%; height: 100.0%;">Daan Dist.</div>`)[0];
+                popup_a5f0fabd17c24f0f8b87a7797d1e018f.setContent(html_56454fcf836d804669a3e77efe33887a);
+            
+        
+
+        marker_90448a217c8005843f8dec15d8be8412.bindPopup(popup_a5f0fabd17c24f0f8b87a7797d1e018f)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_90448a217c8005843f8dec15d8be8412.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_90448a217c8005843f8dec15d8be8412.setIcon(icon_e8831eb30f56af7703652372d8c1a2a6);
+            
+    
+            var marker_85890f0ecad61691f532e8bd565fd1d0 = L.marker(
+                [25.041778, 121.508693],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_a5b8e89cdae4385c38193e19de5c91a0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7d7593b931e1ed7f7f61ff7c6105e827 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f99eaca55486d3f7997a6489200e01e4 = $(`<div id="html_f99eaca55486d3f7997a6489200e01e4" style="width: 100.0%; height: 100.0%;">Zhongzheng Dist.</div>`)[0];
+                popup_7d7593b931e1ed7f7f61ff7c6105e827.setContent(html_f99eaca55486d3f7997a6489200e01e4);
+            
+        
+
+        marker_85890f0ecad61691f532e8bd565fd1d0.bindPopup(popup_7d7593b931e1ed7f7f61ff7c6105e827)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_85890f0ecad61691f532e8bd565fd1d0.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_85890f0ecad61691f532e8bd565fd1d0.setIcon(icon_a5b8e89cdae4385c38193e19de5c91a0);
+            
+    
+            var marker_e7cb1699f3e62c3c9836764ab1c581f3 = L.marker(
+                [25.041778, 121.534236],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_9d572fae0338f4661f87a1d79835d4e9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_789426682351e17e97dda3dbaeea5fce = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ed522ba7c432bd552f46dbf7e14d3e7e = $(`<div id="html_ed522ba7c432bd552f46dbf7e14d3e7e" style="width: 100.0%; height: 100.0%;">MRT Daan Park Sta.</div>`)[0];
+                popup_789426682351e17e97dda3dbaeea5fce.setContent(html_ed522ba7c432bd552f46dbf7e14d3e7e);
+            
+        
+
+        marker_e7cb1699f3e62c3c9836764ab1c581f3.bindPopup(popup_789426682351e17e97dda3dbaeea5fce)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_e7cb1699f3e62c3c9836764ab1c581f3.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e7cb1699f3e62c3c9836764ab1c581f3.setIcon(icon_9d572fae0338f4661f87a1d79835d4e9);
+            
+    
+            var marker_dbd513d22e6e728b5715a5c71231c237 = L.marker(
+                [25.029705, 121.502899],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_1dd9524e7359b0f73bf65a147eb56997 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_12d14821991ede8fd3465168b0edd0dd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_26d2a8295ca7dc601a0184b7337f2f72 = $(`<div id="html_26d2a8295ca7dc601a0184b7337f2f72" style="width: 100.0%; height: 100.0%;">Wanhua Dist.</div>`)[0];
+                popup_12d14821991ede8fd3465168b0edd0dd.setContent(html_26d2a8295ca7dc601a0184b7337f2f72);
+            
+        
+
+        marker_dbd513d22e6e728b5715a5c71231c237.bindPopup(popup_12d14821991ede8fd3465168b0edd0dd)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_dbd513d22e6e728b5715a5c71231c237.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_dbd513d22e6e728b5715a5c71231c237.setIcon(icon_1dd9524e7359b0f73bf65a147eb56997);
+            
+    
+            var marker_916ccc2179e79a0b8591e2d5cacb36a9 = L.marker(
+                [25.033362, 121.54911],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_a231641ce1f67570868f80e2a1a72752 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3b7f444484b8938bf62761d4a289c9ef = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f84f502e1ada5e60b84a55677a7cca1d = $(`<div id="html_f84f502e1ada5e60b84a55677a7cca1d" style="width: 100.0%; height: 100.0%;">Daan Dist.</div>`)[0];
+                popup_3b7f444484b8938bf62761d4a289c9ef.setContent(html_f84f502e1ada5e60b84a55677a7cca1d);
+            
+        
+
+        marker_916ccc2179e79a0b8591e2d5cacb36a9.bindPopup(popup_3b7f444484b8938bf62761d4a289c9ef)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_916ccc2179e79a0b8591e2d5cacb36a9.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_916ccc2179e79a0b8591e2d5cacb36a9.setIcon(icon_a231641ce1f67570868f80e2a1a72752);
+            
+    
+            var marker_0cae598485798a0dfd38ea359a0380a3 = L.marker(
+                [25.062344, 121.545138],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_2ceba25ae3417fafd8539cf1cffe963c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2def5c564ea8bc0df0b2811328b6e765 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_861df25796a0f1fa39f9304d923270e1 = $(`<div id="html_861df25796a0f1fa39f9304d923270e1" style="width: 100.0%; height: 100.0%;">Songshan Dist.</div>`)[0];
+                popup_2def5c564ea8bc0df0b2811328b6e765.setContent(html_861df25796a0f1fa39f9304d923270e1);
+            
+        
+
+        marker_0cae598485798a0dfd38ea359a0380a3.bindPopup(popup_2def5c564ea8bc0df0b2811328b6e765)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_0cae598485798a0dfd38ea359a0380a3.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0cae598485798a0dfd38ea359a0380a3.setIcon(icon_2ceba25ae3417fafd8539cf1cffe963c);
+            
+    
+            var marker_401449ff647051382a07deaf14e97575 = L.marker(
+                [25.062344, 121.543057],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_1e61dc7aca35a453068669c4676a7601 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2ef2cb97ba9b7f29a96169723e308e1e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_462ac7a524ca592d727e59d9e2f3402d = $(`<div id="html_462ac7a524ca592d727e59d9e2f3402d" style="width: 100.0%; height: 100.0%;">MRT Daan Sta.</div>`)[0];
+                popup_2ef2cb97ba9b7f29a96169723e308e1e.setContent(html_462ac7a524ca592d727e59d9e2f3402d);
+            
+        
+
+        marker_401449ff647051382a07deaf14e97575.bindPopup(popup_2ef2cb97ba9b7f29a96169723e308e1e)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_401449ff647051382a07deaf14e97575.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_401449ff647051382a07deaf14e97575.setIcon(icon_1e61dc7aca35a453068669c4676a7601);
+            
+    
+            var marker_635544210bdad10d9e3a9db73c7f7586 = L.marker(
+                [121.57087, 121.57087],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_bfc2bd667d2beb68669dbe0982901a48 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_450beb1ef4224cc21edcae3ad9a704d5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3942654f00c969f12d8049f40958d60d = $(`<div id="html_3942654f00c969f12d8049f40958d60d" style="width: 100.0%; height: 100.0%;">MRT Xiangshan Sta.</div>`)[0];
+                popup_450beb1ef4224cc21edcae3ad9a704d5.setContent(html_3942654f00c969f12d8049f40958d60d);
+            
+        
+
+        marker_635544210bdad10d9e3a9db73c7f7586.bindPopup(popup_450beb1ef4224cc21edcae3ad9a704d5)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_635544210bdad10d9e3a9db73c7f7586.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_635544210bdad10d9e3a9db73c7f7586.setIcon(icon_bfc2bd667d2beb68669dbe0982901a48);
+            
+    
+            var marker_da4c643fc4667afb55491f5a2a8a1022 = L.marker(
+                [25.027323, 121.516385],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_ff1d7a52bf0e7964a9b11f8c0b18a08e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c790e7ace65350db9a314b5c9454877b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_105aed0174b5f744412cc7035969455c = $(`<div id="html_105aed0174b5f744412cc7035969455c" style="width: 100.0%; height: 100.0%;">Zhongzheng Dist.</div>`)[0];
+                popup_c790e7ace65350db9a314b5c9454877b.setContent(html_105aed0174b5f744412cc7035969455c);
+            
+        
+
+        marker_da4c643fc4667afb55491f5a2a8a1022.bindPopup(popup_c790e7ace65350db9a314b5c9454877b)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_da4c643fc4667afb55491f5a2a8a1022.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_da4c643fc4667afb55491f5a2a8a1022.setIcon(icon_ff1d7a52bf0e7964a9b11f8c0b18a08e);
+            
+    
+            var marker_5ac11b8e35f90accb4acfc29930d5a40 = L.marker(
+                [25.037783, 121.501708],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_fa9ab500c0fd9316bcdff6ef6b5aa41d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5828e0311874233efdbc3af9f7f3434a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a7d04bd7a118936a3210aef3d10ee11c = $(`<div id="html_a7d04bd7a118936a3210aef3d10ee11c" style="width: 100.0%; height: 100.0%;">Wanhua Dist.</div>`)[0];
+                popup_5828e0311874233efdbc3af9f7f3434a.setContent(html_a7d04bd7a118936a3210aef3d10ee11c);
+            
+        
+
+        marker_5ac11b8e35f90accb4acfc29930d5a40.bindPopup(popup_5828e0311874233efdbc3af9f7f3434a)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_5ac11b8e35f90accb4acfc29930d5a40.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5ac11b8e35f90accb4acfc29930d5a40.setIcon(icon_fa9ab500c0fd9316bcdff6ef6b5aa41d);
+            
+    
+            var marker_7e7a68a31978a6fd78a90c2bca6331d2 = L.marker(
+                [25.037783, 121.523268],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_a45eb93d51a2f9cdb8b68e27cbe5fa70 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_37aa214a795149a68ab212e8ee6b8454 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0e1b3f5ebd3979e5de481daa979e34b1 = $(`<div id="html_0e1b3f5ebd3979e5de481daa979e34b1" style="width: 100.0%; height: 100.0%;">Taipei Fine Arts Museum</div>`)[0];
+                popup_37aa214a795149a68ab212e8ee6b8454.setContent(html_0e1b3f5ebd3979e5de481daa979e34b1);
+            
+        
+
+        marker_7e7a68a31978a6fd78a90c2bca6331d2.bindPopup(popup_37aa214a795149a68ab212e8ee6b8454)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_7e7a68a31978a6fd78a90c2bca6331d2.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_7e7a68a31978a6fd78a90c2bca6331d2.setIcon(icon_a45eb93d51a2f9cdb8b68e27cbe5fa70);
+            
+    
+            var marker_933fa6fcac9fdba1f33236c40bd939fe = L.marker(
+                [25.046618, 121.507169],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_43149f78cce4c9f285cab548d3e4833a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c1f6077c612a3be5e169c48d3471d716 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f79274e7743e636679a37e3cd021f1de = $(`<div id="html_f79274e7743e636679a37e3cd021f1de" style="width: 100.0%; height: 100.0%;">Wanhua Dist.</div>`)[0];
+                popup_c1f6077c612a3be5e169c48d3471d716.setContent(html_f79274e7743e636679a37e3cd021f1de);
+            
+        
+
+        marker_933fa6fcac9fdba1f33236c40bd939fe.bindPopup(popup_c1f6077c612a3be5e169c48d3471d716)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_933fa6fcac9fdba1f33236c40bd939fe.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_933fa6fcac9fdba1f33236c40bd939fe.setIcon(icon_43149f78cce4c9f285cab548d3e4833a);
+            
+    
+            var marker_4344c41d51341ce8e2f15e1fdb1bdaf5 = L.marker(
+                [25.023877, 121.569836],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_a7e34c2a5835f50b3b1f288159866971 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5fa57db7a7aeca61e70ba6224b6a1739 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_37886c39084203f663460b76d46741c1 = $(`<div id="html_37886c39084203f663460b76d46741c1" style="width: 100.0%; height: 100.0%;">Xinyi Dist.</div>`)[0];
+                popup_5fa57db7a7aeca61e70ba6224b6a1739.setContent(html_37886c39084203f663460b76d46741c1);
+            
+        
+
+        marker_4344c41d51341ce8e2f15e1fdb1bdaf5.bindPopup(popup_5fa57db7a7aeca61e70ba6224b6a1739)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_4344c41d51341ce8e2f15e1fdb1bdaf5.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4344c41d51341ce8e2f15e1fdb1bdaf5.setIcon(icon_a7e34c2a5835f50b3b1f288159866971);
+            
+    
+            var marker_92a0f8cb423464b263eb1756b1ba857a = L.marker(
+                [25.023877, 121.541059],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_90e1f1b2596baabec251576435ae89e4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_33f6652355ee36aecab21ec8a9e8caf2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_612d8fb774b9445832e33f1d59091b77 = $(`<div id="html_612d8fb774b9445832e33f1d59091b77" style="width: 100.0%; height: 100.0%;">MRT Jingmei Sta.</div>`)[0];
+                popup_33f6652355ee36aecab21ec8a9e8caf2.setContent(html_612d8fb774b9445832e33f1d59091b77);
+            
+        
+
+        marker_92a0f8cb423464b263eb1756b1ba857a.bindPopup(popup_33f6652355ee36aecab21ec8a9e8caf2)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_92a0f8cb423464b263eb1756b1ba857a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_92a0f8cb423464b263eb1756b1ba857a.setIcon(icon_90e1f1b2596baabec251576435ae89e4);
+            
+    
+            var marker_12bfeef4bc7c27dc3abf71631eb97092 = L.marker(
+                [25.023393, 121.497679],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_6c4c95875bc1860b0d90e177849ea957 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_34f4cdcee7beb12c79355d9450cf329d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d0a85b8c363538964cbe2ec2505a4a02 = $(`<div id="html_d0a85b8c363538964cbe2ec2505a4a02" style="width: 100.0%; height: 100.0%;">Wanhua Dist.</div>`)[0];
+                popup_34f4cdcee7beb12c79355d9450cf329d.setContent(html_d0a85b8c363538964cbe2ec2505a4a02);
+            
+        
+
+        marker_12bfeef4bc7c27dc3abf71631eb97092.bindPopup(popup_34f4cdcee7beb12c79355d9450cf329d)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_12bfeef4bc7c27dc3abf71631eb97092.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_12bfeef4bc7c27dc3abf71631eb97092.setIcon(icon_6c4c95875bc1860b0d90e177849ea957);
+            
+    
+            var marker_2df6f38059075214665abab40ee5f9a2 = L.marker(
+                [25.061567, 121.566558],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_f69c1d069394ccae9786849f54877806 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a3b4ead9456ac6e067ff40b30fc07f6d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_71dbb1e48c12c0c40d97868fcc21bb03 = $(`<div id="html_71dbb1e48c12c0c40d97868fcc21bb03" style="width: 100.0%; height: 100.0%;">Songshan Dist.</div>`)[0];
+                popup_a3b4ead9456ac6e067ff40b30fc07f6d.setContent(html_71dbb1e48c12c0c40d97868fcc21bb03);
+            
+        
+
+        marker_2df6f38059075214665abab40ee5f9a2.bindPopup(popup_a3b4ead9456ac6e067ff40b30fc07f6d)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_2df6f38059075214665abab40ee5f9a2.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2df6f38059075214665abab40ee5f9a2.setIcon(icon_f69c1d069394ccae9786849f54877806);
+            
+    
+            var marker_008eb3eb138374fd2588097cf3b5e91d = L.marker(
+                [25.082825, 121.524721],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_4fadd83ab706b14a00371bcd63f00ae3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6418ed584a6059d6e167110f0847ccaa = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dd446f03ef11fdefcb8942a28c72c1f5 = $(`<div id="html_dd446f03ef11fdefcb8942a28c72c1f5" style="width: 100.0%; height: 100.0%;">Shilin Dist.</div>`)[0];
+                popup_6418ed584a6059d6e167110f0847ccaa.setContent(html_dd446f03ef11fdefcb8942a28c72c1f5);
+            
+        
+
+        marker_008eb3eb138374fd2588097cf3b5e91d.bindPopup(popup_6418ed584a6059d6e167110f0847ccaa)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_008eb3eb138374fd2588097cf3b5e91d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_008eb3eb138374fd2588097cf3b5e91d.setIcon(icon_4fadd83ab706b14a00371bcd63f00ae3);
+            
+    
+            var marker_5977c0b0c92c5d4b2e47d41439228d38 = L.marker(
+                [25.082825, 121.540197],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_e431ed0dc62d09deb6d433d8058a81b0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_08755721f6276e63a8a7b27451c71676 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f5ef840b4a897d210c5b6b8caddd26d5 = $(`<div id="html_f5ef840b4a897d210c5b6b8caddd26d5" style="width: 100.0%; height: 100.0%;">Roosevelt & Jinglong Intersection</div>`)[0];
+                popup_08755721f6276e63a8a7b27451c71676.setContent(html_f5ef840b4a897d210c5b6b8caddd26d5);
+            
+        
+
+        marker_5977c0b0c92c5d4b2e47d41439228d38.bindPopup(popup_08755721f6276e63a8a7b27451c71676)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_5977c0b0c92c5d4b2e47d41439228d38.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5977c0b0c92c5d4b2e47d41439228d38.setIcon(icon_e431ed0dc62d09deb6d433d8058a81b0);
+            
+    
+            var marker_1f737103ce96029816d948865087ed2a = L.marker(
+                [25.05821, 121.52059],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_f03817f4bbfdf1a890f238f54d46c356 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_174004745f2471a11d22642c189f74ba = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c41eddaca9ad7f21e979924339a1c53c = $(`<div id="html_c41eddaca9ad7f21e979924339a1c53c" style="width: 100.0%; height: 100.0%;">Datong Dist.</div>`)[0];
+                popup_174004745f2471a11d22642c189f74ba.setContent(html_c41eddaca9ad7f21e979924339a1c53c);
+            
+        
+
+        marker_1f737103ce96029816d948865087ed2a.bindPopup(popup_174004745f2471a11d22642c189f74ba)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_1f737103ce96029816d948865087ed2a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_1f737103ce96029816d948865087ed2a.setIcon(icon_f03817f4bbfdf1a890f238f54d46c356);
+            
+    
+            var marker_4db43982a2fb68b41d7145a176f3cebe = L.marker(
+                [25.045753, 121.530697],
+                {
+}
+            ).addTo(map_6f418b1d9ff49318e997d54564b2617b);
+        
+    
+            var icon_15ff6bcdea912cc09a9d01fb561e9439 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7d31980ffe56956e6af42e93eed54946 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fdcf5f600e38d56acfff6ee7a7f74908 = $(`<div id="html_fdcf5f600e38d56acfff6ee7a7f74908" style="width: 100.0%; height: 100.0%;">Zhongzheng Dist.</div>`)[0];
+                popup_7d31980ffe56956e6af42e93eed54946.setContent(html_fdcf5f600e38d56acfff6ee7a7f74908);
+            
+        
+
+        marker_4db43982a2fb68b41d7145a176f3cebe.bindPopup(popup_7d31980ffe56956e6af42e93eed54946)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_4db43982a2fb68b41d7145a176f3cebe.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4db43982a2fb68b41d7145a176f3cebe.setIcon(icon_15ff6bcdea912cc09a9d01fb561e9439);
+            
+</script>
+</html>
